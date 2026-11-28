@@ -660,3 +660,37 @@ a.card, .service { display: block; color: var(--text); text-decoration: none; }
     font-size: 1.35rem;
   }
 }
+
+
+/* ---------- মোবাইলে লাগ কমানোর জন্য ---------- */
+@media (max-width: 768px) {
+  /* ভারী ঝাপসা প্রভাব বন্ধ */
+  .card, .topbar, .topic, .step, .work, .chip, .dc-panel {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* ব্যাকগ্রাউন্ডের ভাসমান আলো বন্ধ */
+  .blob { display: none; }
+
+  /* ঘুরন্ত ও দোলানো অ্যানিমেশন কমানো */
+  .bg::before,
+  .hub-wrap::before,
+  .photo-ring::before,
+  .mini-logo,
+  .founder-pic img,
+  .about-pic img,
+  .cd,
+  .emoji.big,
+  .hub-img,
+  .hub-fallback,
+  .tag,
+  .work .num {
+    animation: none !important;
+  }
+}
+
+/* রেইনবো থিমের ভারী রং-ঘোরানো বন্ধ (সব ডিভাইসে) */
+[data-theme="rainbow"] .bg {
+  animation: gradientShift 8s ease infinite !important;
+}
