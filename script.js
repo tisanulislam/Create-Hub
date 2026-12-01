@@ -31,11 +31,7 @@ const WORKS = [
     desc: { bn: "একটা পার্সোনাল প্রোফাইল ওয়েবসাইট", en: "A personal profile website" },
     url: "https://tisanulislam.github.io/imran_rafi/"
   },
-  {
-    title: "Lamiya · Profile",
-    desc: { bn: "লামিয়ার পার্সোনাল ওয়েবসাইট", en: "Lamiya's personal website" },
-    url: "https://lamiya-8op.pages.dev/"
-  }
+
   // { title: "নতুন ওয়েবসাইট", desc: { bn: "ছোট বর্ণনা", en: "Short description" }, url: "https://..." },
 ];
 
