@@ -1,61 +1,51 @@
 /* =====================================================
    CREATE HUB · style.css
    ---------------------------------------------------
-   1) থিম (রং বদলাতে এখান থেকে শুরু)
+   1) থিম                    (রং বদলাতে এখান থেকে শুরু)
    2) বেস ও ব্যাকগ্রাউন্ড
    3) হেডার ও লেআউট
-   4) হোম ও স্বাগতম
+   4) স্বাগতম, হোম ও স্ক্রল ইঙ্গিত
    5) সার্ভিস বাটন ও সার্ভিস পেজ
-   6) বাটন ও যোগাযোগ
-   7) মোবাইল ও স্ক্রল অপ্টিমাইজ
+   6) বাটন, WhatsApp ও ইমেইল
+   7) কাজের কার্ড ও সোশ্যাল
+   8) মোবাইল ও স্ক্রল অপ্টিমাইজ
    ===================================================== */
 
 /* ---------- 1) থিম ---------- */
 
 /* প্রাইমারি: পিঙ্ক-স্কাই-ব্লুবেরি মিক্স (ডিফল্ট) */
 [data-theme="mix"] {
-  --g1: #1a0b2e;
-  --g2: #3b1a6b;
-  --g3: #b1336b;
-  --g4: #1d4f91;
-  --accent: #ff7eb6; /* প্রধান রং (বাটন, শিরোনাম) */
-  --accent2: #5ec8ff; /* দ্বিতীয় রং (হাইলাইট, হিন্ট) */
-  --svc: #ffd166; /* সার্ভিস শিরোনামের আলাদা রং */
+  --g1: #1a0b2e; --g2: #3b1a6b; --g3: #b1336b; --g4: #1d4f91;
+  --accent: #ff7eb6;        /* প্রধান রং */
+  --accent2: #5ec8ff;       /* হাইলাইট রং */
+  --svc: #ffd166;           /* সার্ভিস শিরোনাম */
   --text: #fff4fb;
   --muted: #e3d6f5;
-  --surface: rgba(24, 10, 48, 0.82);
-  --border: rgba(255, 126, 182, 0.38);
-  --shadow: rgba(0, 0, 0, 0.42);
+  --surface: rgba(24,10,48,0.82);
+  --border: rgba(255,126,182,0.38);
+  --shadow: rgba(0,0,0,0.42);
   --btn-text: #1a0b2e;
   --wa: #25d366;
 }
 
 /* স্কাই ব্লু থিম */
 [data-theme="sky"] {
-  --g1: #e6f6ff;
-  --g2: #8fd3ff;
-  --g3: #3b8cf7;
-  --g4: #62b6ff;
+  --g1: #e6f6ff; --g2: #8fd3ff; --g3: #3b8cf7; --g4: #62b6ff;
   --accent: #1565d8;
   --accent2: #0a7fb8;
   --svc: #c2410c;
   --text: #0a2540;
   --muted: #35507a;
-  --surface: rgba(255, 255, 255, 0.88);
-  --border: rgba(21, 101, 216, 0.28);
-  --shadow: rgba(10, 40, 110, 0.2);
+  --surface: rgba(255,255,255,0.9);
+  --border: rgba(21,101,216,0.28);
+  --shadow: rgba(10,40,110,0.2);
   --btn-text: #ffffff;
   --wa: #128c4a;
 }
 
 /* ---------- 2) বেস ও ব্যাকগ্রাউন্ড ---------- */
-* {
-  box-sizing: border-box;
-}
-html {
-  scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
-}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   min-height: 100vh;
@@ -63,719 +53,297 @@ body {
   font-family: "Segoe UI", system-ui, "Noto Sans Bengali", sans-serif;
   color: var(--text);
   line-height: 1.7;
-  background: linear-gradient(
-    -45deg,
-    var(--g1),
-    var(--g2),
-    var(--g3),
-    var(--g4),
-    var(--g1)
-  );
+  background: linear-gradient(-45deg, var(--g1), var(--g2), var(--g3), var(--g4), var(--g1));
   background-size: 400% 400%;
-  transition:
-    background 0.6s ease,
-    color 0.4s ease;
+  transition: color 0.4s ease;
 }
 
-/* ডট-ডট ব্যাকগ্রাউন্ড (প্রাইমারি থিমের পছন্দের ডিজাইন) */
+/* ডট-ডট ব্যাকগ্রাউন্ড (পছন্দের প্রাইমারি ডিজাইন) */
 body::before {
   content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image: radial-gradient(
-    rgba(255, 255, 255, 0.5) 1.5px,
-    transparent 2px
-  );
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(rgba(255,255,255,0.5) 1.5px, transparent 2px);
   background-size: 46px 46px;
   opacity: 0.35;
 }
 
-.bg {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  overflow: hidden;
-  pointer-events: none;
-}
-.blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(70px);
-  opacity: 0.5;
-}
-.b1 {
-  width: 340px;
-  height: 340px;
-  background: var(--g3);
-  top: -110px;
-  left: -90px;
-}
-.b2 {
-  width: 300px;
-  height: 300px;
-  background: var(--accent2);
-  bottom: -90px;
-  right: -70px;
-}
-.b3 {
-  width: 240px;
-  height: 240px;
-  background: var(--accent);
-  top: 45%;
-  left: 50%;
-}
+.bg { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+.blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.5; }
+.b1 { width: 340px; height: 340px; background: var(--g3); top: -110px; left: -90px; }
+.b2 { width: 300px; height: 300px; background: var(--accent2); bottom: -90px; right: -70px; }
+.b3 { width: 240px; height: 240px; background: var(--accent); top: 45%; left: 50%; }
 
-/* ডেস্কটপ/ল্যাপটপে ব্যাকগ্রাউন্ড নড়বে, মোবাইলে নয় (স্ক্রল মসৃণ রাখতে) */
+/* ডেস্কটপ/ল্যাপটপে ব্যাকগ্রাউন্ড নড়বে; ফোনে বন্ধ (স্ক্রল মসৃণ রাখতে) */
 @media (hover: hover) and (min-width: 900px) {
-  body {
-    animation: bgShift 16s ease infinite;
-  }
-  .blob {
-    animation: drift 18s ease-in-out infinite;
-  }
-  .b2 {
-    animation-delay: -6s;
-  }
-  .b3 {
-    animation-delay: -12s;
-  }
+  body { animation: bgShift 16s ease infinite; }
+  .blob { animation: drift 18s ease-in-out infinite; }
+  .b2 { animation-delay: -6s; }
+  .b3 { animation-delay: -12s; }
 }
-@keyframes bgShift {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-@keyframes drift {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(40px, 30px) scale(1.1);
-  }
-}
+@keyframes bgShift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+@keyframes drift { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(40px,30px) scale(1.1)} }
 
 /* ---------- 3) হেডার ও লেআউট ---------- */
 .topbar {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
   padding: 10px 16px;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   box-shadow: 0 6px 18px var(--shadow);
 }
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  color: var(--accent);
-}
-.brand img {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  display: block;
-}
-.brand span {
-  font-weight: 900;
-  font-size: 1.15rem;
-}
-.nav {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-}
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--accent); }
+.brand img { width: 40px; height: 40px; border-radius: 12px; display: block; }
+.brand span { font-weight: 900; font-size: 1.15rem; }
+.nav { flex: 1; display: flex; justify-content: center; }
 .navlink {
-  font-weight: 900;
-  color: var(--text);
-  text-decoration: none;
-  padding: 7px 14px;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  transition:
-    background 0.25s,
-    color 0.25s;
+  font-weight: 900; color: var(--text); text-decoration: none;
+  padding: 7px 14px; border-radius: 999px; border: 1px solid transparent;
+  transition: background 0.25s, color 0.25s;
 }
-.navlink:hover {
-  background: var(--accent);
-  color: var(--btn-text);
-}
-.tools {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
+.navlink:hover { background: var(--accent); color: var(--btn-text); }
+.tools { display: flex; gap: 8px; align-items: center; }
 
 .pill {
-  font: inherit;
-  font-size: 0.92rem;
-  font-weight: 900;
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 8px 14px;
-  cursor: pointer;
-  transition:
-    transform 0.2s,
-    background 0.25s;
+  font: inherit; font-size: 0.92rem; font-weight: 900;
+  color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 999px;
+  padding: 8px 14px; cursor: pointer;
+  transition: background 0.25s, transform 0.2s;
 }
-.pill:hover {
-  background: var(--accent);
-  color: var(--btn-text);
-}
-.pill:active {
-  transform: scale(0.94);
-}
-.pill.icon {
-  font-size: 1.15rem;
-  padding: 6px 12px;
-  line-height: 1;
-}
+.pill:hover { background: var(--accent); color: var(--btn-text); }
+.pill:active { transform: scale(0.94); }
+.pill.icon { font-size: 1.15rem; padding: 6px 12px; line-height: 1; }
 
-main {
-  max-width: 780px;
-  margin: 0 auto;
-  padding: 8px 16px 40px;
-}
-.view {
-  display: none;
-}
-.view.active {
-  display: block;
-}
-.view.active > * {
-  animation: rise 0.45s ease both;
-}
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
+main { max-width: 780px; margin: 0 auto; padding: 8px 16px 40px; }
+.view { display: none; }
+.view.active { display: block; }
+.view.active > * { animation: rise 0.45s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
-.foot {
-  text-align: center;
-  padding: 18px 16px 32px;
-  color: var(--muted);
-  font-size: 0.92rem;
-}
+.foot { text-align: center; padding: 18px 16px 32px; color: var(--muted); font-size: 0.92rem; }
 
-/* ---------- 4) হোম ও স্বাগতম ---------- */
+/* ---------- 4) স্বাগতম, হোম ও স্ক্রল ইঙ্গিত ---------- */
 .welcome {
   margin: 18px 0 6px;
   font-size: clamp(1.9rem, 6.5vw, 2.7rem);
-  font-weight: 900;
-  line-height: 1.25;
+  font-weight: 900; line-height: 1.25;
   color: var(--text);
 }
-.lead {
-  font-size: 1.12rem;
-  font-weight: 800;
-  margin: 4px 0 10px;
-  color: var(--text);
-}
-.hint {
-  display: inline-block;
-  margin: 0 0 10px;
-  font-weight: 900;
-  font-size: 1rem;
-  color: var(--accent2);
-}
-
-.section-title {
-  margin-top: 26px;
-}
-h2 {
-  font-size: 1.35rem;
-  font-weight: 900;
-  color: var(--accent);
-  margin: 26px 0 12px;
-}
-.page-title {
-  font-size: 1.7rem;
-  font-weight: 900;
-  margin: 0 0 6px;
-  color: var(--accent);
-}
-.sub {
-  color: var(--muted);
-  margin: 0 0 14px;
-  font-size: 0.98rem;
-}
-
-/* বিষয়ের চিপ */
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-.chip-btn {
-  font: inherit;
-  font-size: 0.94rem;
-  font-weight: 900;
-  color: var(--text);
-  cursor: pointer;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 8px 14px;
-  transition:
-    transform 0.2s,
-    background 0.2s,
-    color 0.2s;
-}
-.chip-btn:active {
-  transform: scale(0.93);
-}
-.chip-btn.on {
-  background: var(--accent);
-  color: var(--btn-text);
-  border-color: var(--accent);
-}
-
-.cat-panel {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 16px 18px;
-  box-shadow: 0 10px 22px var(--shadow);
-  min-height: 180px;
-}
-.cat-panel h3 {
-  margin: 0 0 10px;
-  font-size: 1.18rem;
-  font-weight: 900;
-  color: var(--accent2);
-}
-.pts {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.pts li {
-  padding: 10px 12px;
-  margin-bottom: 8px;
-  border-radius: 14px;
-  background: rgba(127, 127, 127, 0.1);
-  border: 1px solid var(--border);
-  font-weight: 700;
-}
-.pts li::after {
-  content: "▍";
-  color: var(--accent2);
-  animation: blink 0.8s steps(2) infinite;
-}
-.pts li.done::after {
-  content: none;
-}
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
-
-/* ---------- 5) সার্ভিস বাটন ও সার্ভিস পেজ ---------- */
-
-/* সার্ভিস বাটন: বোল্ড, আলাদা রং, সহজে চোখে পড়ে */
-.svc-btn {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  text-decoration: none;
-  color: var(--text);
-  padding: 18px 20px;
-  margin-bottom: 14px;
-  border-radius: 20px;
-  border: 2px solid var(--accent);
-  background: var(--surface);
-  box-shadow: 0 10px 22px var(--shadow);
-  transition:
-    transform 0.2s,
-    box-shadow 0.2s,
-    background 0.2s;
-}
-.svc-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 16px 28px var(--shadow);
-}
-.svc-btn:active {
-  transform: scale(0.97);
-}
-.svc-t {
-  font-size: 1.3rem;
-  font-weight: 900;
-  color: var(--svc);
-}
-.svc-d {
-  font-size: 1rem;
-  font-weight: 800;
-  color: var(--text);
-}
-
-.svc-head {
-  font-size: 1.7rem;
-  font-weight: 900;
-  margin: 0 0 6px;
-  color: var(--svc);
-}
-.svc-intro {
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: var(--text);
-  margin: 0 0 12px;
-}
-
-details.sec {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  margin-bottom: 10px;
-  box-shadow: 0 6px 16px var(--shadow);
-  overflow: hidden;
-}
-details.sec summary {
-  cursor: pointer;
-  list-style: none;
-  padding: 15px 16px;
-  font-weight: 900;
-  font-size: 1.06rem;
-  color: var(--accent2);
-}
-details.sec summary::-webkit-details-marker {
-  display: none;
-}
-details.sec summary::after {
-  content: " +";
-  color: var(--accent);
-}
-details.sec[open] summary::after {
-  content: " −";
-}
-details.sec ul {
-  list-style: none;
-  margin: 0;
-  padding: 0 12px 12px;
-}
-details.sec li {
-  padding: 10px 12px;
-  margin-bottom: 8px;
-  border-radius: 12px;
-  background: rgba(127, 127, 127, 0.1);
-  font-weight: 700;
-}
-
-/* ---------- 6) বাটন ও যোগাযোগ ---------- */
-
-/* বড় WhatsApp বাটন */
-.wa-big {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  width: 100%;
-  margin: 16px 0 10px;
-  min-height: 64px;
-  padding: 16px 22px;
-  border-radius: 20px;
-  background: var(--wa);
-  color: #ffffff;
-  font-size: 1.15rem;
-  font-weight: 900;
-  text-decoration: none;
-  box-shadow: 0 12px 24px var(--shadow);
-  transition:
-    transform 0.2s,
-    box-shadow 0.2s;
-}
-.wa-big:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 18px 30px var(--shadow);
-}
-.wa-big:active {
-  transform: scale(0.97);
-}
-.wa-ic {
-  font-size: 1.5rem;
-}
-
-.btn-soft {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 56px;
-  margin-top: 10px;
-  padding: 14px 20px;
-  border-radius: 18px;
-  text-decoration: none;
-  font-size: 1.05rem;
-  font-weight: 900;
-  color: var(--text);
-  border: 2px solid var(--accent2);
-  background: transparent;
-  transition:
-    transform 0.2s,
-    background 0.2s;
-}
-.btn-soft:hover {
-  background: var(--accent2);
-  color: var(--btn-text);
-}
-.btn-soft:active {
-  transform: scale(0.97);
-}
-
-.cta-box {
-  margin-top: 10px;
-}
-
-.back {
-  font: inherit;
-  font-weight: 900;
-  color: var(--accent);
-  background: var(--surface);
-  border: 1px solid var(--accent);
-  border-radius: 999px;
-  padding: 8px 16px;
-  cursor: pointer;
-  margin: 4px 0 14px;
-  transition:
-    transform 0.2s,
-    background 0.2s,
-    color 0.2s;
-}
-.back:hover {
-  background: var(--accent);
-  color: var(--btn-text);
-}
-.back:active {
-  transform: scale(0.95);
-}
-
-/* ইমেইল হাইলাইট */
-.mail-box {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 16px 18px;
-  margin-top: 4px;
-  border-radius: 20px;
-  background: var(--surface);
-  border: 2px solid var(--accent2);
-  box-shadow: 0 10px 20px var(--shadow);
-}
-.mail-ic {
-  font-size: 1.9rem;
-}
-.mail-txt {
-  min-width: 0;
-}
-.mail-label {
-  font-weight: 900;
-  color: var(--accent2);
-  font-size: 0.98rem;
-}
-.mail-addr {
-  display: block;
-  word-break: break-all;
-  color: var(--text);
-  font-weight: 900;
-  font-size: 1.05rem;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-/* সোশ্যাল */
-.socials {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 10px;
-}
-.soc {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 16px;
-  border-radius: 16px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--text);
-  text-decoration: none;
-  font-weight: 900;
-  transition:
-    transform 0.2s,
-    color 0.2s,
-    border-color 0.2s;
-}
-.soc:hover {
-  transform: translateY(-3px);
-  color: var(--accent);
-  border-color: var(--accent);
-}
-.soc:active {
-  transform: scale(0.97);
-}
-.soc .si {
-  font-size: 1.35rem;
-}
-
-/* কাজের তালিকা */
-.work {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 16px;
-  margin-bottom: 10px;
-  border-radius: 18px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: 0 8px 18px var(--shadow);
-}
-.work .n {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  font-weight: 900;
-  color: var(--btn-text);
-  background: var(--accent);
-}
-.work .info {
-  flex: 1;
-  min-width: 0;
-}
-.work b {
-  display: block;
-  font-weight: 900;
-}
-.work span {
-  color: var(--muted);
-  font-size: 0.94rem;
-}
-.work a.open {
-  font-weight: 900;
-  color: var(--btn-text);
-  background: var(--accent2);
-  text-decoration: none;
-  padding: 9px 14px;
-  border-radius: 12px;
-  white-space: nowrap;
-  transition: transform 0.2s;
-}
-.work a.open:active {
-  transform: scale(0.94);
-}
+.lead { font-size: 1.12rem; font-weight: 800; margin: 4px 0 12px; }
 
 /* স্ক্রল ইঙ্গিত: নিচের দিকে অ্যানিমেটেড তীর */
 .scroll-hint {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  margin: 6px 0 22px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  margin: 8px 0 20px;
 }
-.scroll-hint .hint {
-  margin: 0;
-  text-align: center;
-}
+.hint { font-weight: 900; font-size: 1rem; color: var(--accent2); text-align: center; }
 .arrow {
-  width: 20px;
-  height: 20px;
-  display: block;
+  width: 20px; height: 20px; display: block;
   border-right: 4px solid var(--accent2);
   border-bottom: 4px solid var(--accent2);
   transform: rotate(45deg);
   animation: arrowBounce 1.4s ease-in-out infinite;
 }
 @keyframes arrowBounce {
-  0%,
-  100% {
-    transform: rotate(45deg) translate(0, 0);
-    opacity: 0.55;
-  }
-  50% {
-    transform: rotate(45deg) translate(6px, 6px);
-    opacity: 1;
-  }
+  0%, 100% { transform: rotate(45deg) translate(0, 0); opacity: 0.55; }
+  50%      { transform: rotate(45deg) translate(6px, 6px); opacity: 1; }
 }
 
-/* ---------- 7) মোবাইল ও স্ক্রল ---------- */
+.box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+  padding: 18px; box-shadow: 0 12px 26px var(--shadow);
+}
+.what-title { font-size: 1.3rem; font-weight: 900; color: var(--accent2); margin: 0 0 10px; }
+.what-line { margin: 0; font-size: 1.05rem; font-weight: 700; line-height: 1.9; min-height: 3.8em; }
+.what-line::after { content: "▍"; color: var(--accent2); animation: blink 0.8s steps(2) infinite; }
+.what-line.done::after { content: none; }
+@keyframes blink { 50% { opacity: 0; } }
 
-/* ছোট স্ক্রিনে ভারী প্রভাব বন্ধ: স্ক্রল যেন ল্যাগ না করে */
+/* এক লিংকের গাইড (হোম বক্সের ভিতরে) */
+.one-link {
+  margin-top: 14px; padding: 12px 14px; border-radius: 16px;
+  background: rgba(127,127,127,0.10); border-left: 5px solid var(--accent);
+  display: flex; flex-direction: column; gap: 4px;
+}
+.one-link b { font-weight: 900; color: var(--accent); }
+.one-link span { font-size: 0.98rem; font-weight: 700; color: var(--text); }
+
+h2 { font-size: 1.35rem; font-weight: 900; color: var(--accent); margin: 26px 0 12px; }
+.services-title { font-size: 1.7rem; font-weight: 900; color: var(--svc); margin: 30px 0 14px; }
+.page-title { font-size: 1.7rem; font-weight: 900; margin: 0 0 6px; color: var(--accent); }
+.sub { color: var(--muted); margin: 0 0 14px; font-size: 0.98rem; }
+.section-title { margin-top: 26px; }
+
+/* ---------- 5) সার্ভিস বাটন ও সার্ভিস পেজ ---------- */
+
+/* সার্ভিস বাটন: বোল্ড, আলাদা রঙে, স্ক্রলে কাছে এলে ভেসে ওঠে */
+.svc-btn {
+  display: flex; flex-direction: column; gap: 4px;
+  text-decoration: none; color: var(--text);
+  padding: 18px 20px; margin-bottom: 14px;
+  border-radius: 20px; border: 2px solid var(--accent);
+  background: var(--surface);
+  box-shadow: 0 10px 22px var(--shadow);
+  opacity: 0; transform: translateY(26px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(.2,.8,.2,1), box-shadow 0.2s;
+}
+.svc-btn.in { opacity: 1; transform: none; }
+.svc-btn.in:hover { transform: translateY(-3px); box-shadow: 0 16px 28px var(--shadow); }
+.svc-btn:active { transform: scale(0.97); }
+.svc-t { font-size: 1.3rem; font-weight: 900; color: var(--svc); }
+.svc-d { font-size: 1rem; font-weight: 800; color: var(--text); }
+.guide { font-size: 0.93rem; font-weight: 900; color: var(--accent2); margin-top: 4px; }
+
+.svc-head { font-size: 1.75rem; font-weight: 900; margin: 0 0 12px; color: var(--svc); }
+
+/* সার্ভিস পেজের মূল লেখা: সাধারণ ফন্ট, বোল্ড নয় */
+.intro-in {
+  white-space: pre-line;
+  font-size: 1.05rem; font-weight: 400; line-height: 1.95;
+  margin: 0 0 16px; color: var(--text);
+}
+
+/* কী কী চেঞ্জ করা যাবে: বাটন, ক্লিকে খোলে */
+.changes-btn {
+  display: flex; align-items: center; justify-content: space-between; width: 100%;
+  font: inherit; font-size: 1.05rem; font-weight: 900; color: var(--btn-text);
+  background: var(--accent2); border: none; border-radius: 16px;
+  padding: 14px 18px; cursor: pointer;
+  transition: transform 0.2s, filter 0.2s;
+}
+.changes-btn::after { content: "＋"; font-size: 1.4rem; line-height: 1; transition: transform 0.3s; }
+.changes-btn[aria-expanded="true"]::after { transform: rotate(45deg); }
+.changes-btn:hover { filter: brightness(1.06); }
+.changes-btn:active { transform: scale(0.97); }
+
+.changes-panel { margin-top: 12px; animation: rise 0.35s ease both; }
+.changes-panel[hidden] { display: none; }
+
+ul.dots { list-style: none; padding: 0; margin: 0; }
+ul.dots li { padding: 9px 4px; font-weight: 700; font-size: 1rem; border-bottom: 1px dashed var(--border); }
+ul.dots li:last-child { border-bottom: none; }
+ul.dots li::before { content: "• "; color: var(--accent); font-weight: 900; font-size: 1.2rem; }
+
+/* ---------- 6) বাটন, WhatsApp ও ইমেইল ---------- */
+.back {
+  font: inherit; font-weight: 900; color: var(--accent); background: var(--surface);
+  border: 1px solid var(--accent); border-radius: 999px; padding: 8px 16px;
+  cursor: pointer; margin: 4px 0 14px; transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.back:hover { background: var(--accent); color: var(--btn-text); }
+.back:active { transform: scale(0.95); }
+
+.wa-big {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  width: 100%; margin: 14px 0 10px; min-height: 64px; padding: 16px 22px;
+  border-radius: 20px; background: var(--wa); color: #ffffff;
+  font-size: 1.15rem; font-weight: 900; text-decoration: none;
+  box-shadow: 0 12px 24px var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.wa-big:hover { transform: translateY(-3px); box-shadow: 0 18px 30px var(--shadow); }
+.wa-big:active { transform: scale(0.97); }
+.wa-ic { font-size: 1.5rem; }
+
+.btn-soft {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 56px; margin-top: 10px; padding: 14px 20px;
+  border-radius: 18px; text-decoration: none;
+  font-size: 1.05rem; font-weight: 900; color: var(--text);
+  border: 2px solid var(--accent2); background: transparent;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.btn-soft:hover { background: var(--accent2); color: var(--btn-text); }
+.btn-soft:active { transform: scale(0.97); }
+
+.cta-box { margin-top: 10px; }
+
+/* ইমেইল হাইলাইট */
+.mail-box {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px 18px; margin-top: 4px; border-radius: 20px;
+  background: var(--surface); border: 2px solid var(--accent2);
+  box-shadow: 0 10px 20px var(--shadow);
+}
+.mail-ic { font-size: 1.9rem; }
+.mail-txt { min-width: 0; }
+.mail-label { font-weight: 900; color: var(--accent2); font-size: 0.98rem; }
+.mail-addr {
+  display: block; word-break: break-all; color: var(--text);
+  font-weight: 900; font-size: 1.05rem;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+
+/* ---------- 7) কাজের কার্ড ও সোশ্যাল ---------- */
+
+/* প্রতিটা কাজের আলাদা রঙের বাম দাগ ও শিরোনাম */
+.work {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px 16px 16px 18px; margin-bottom: 12px; border-radius: 18px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-left: 7px solid var(--c, var(--accent));
+  box-shadow: 0 8px 18px var(--shadow);
+  transition: transform 0.2s;
+}
+.work:hover { transform: translateX(4px); }
+.work:nth-child(4n+1) { --c: #ff7eb6; }
+.work:nth-child(4n+2) { --c: #5ec8ff; }
+.work:nth-child(4n+3) { --c: #ffd166; }
+.work:nth-child(4n+4) { --c: #7ee787; }
+.work .n {
+  width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+  display: grid; place-items: center;
+  font-weight: 900; color: #1a0b2e; background: var(--c, var(--accent));
+}
+.work .info { flex: 1; min-width: 0; }
+.work b { display: block; font-weight: 900; color: var(--c, var(--accent)); }
+.work span { color: var(--muted); font-size: 0.95rem; }
+.work a.open {
+  font-weight: 900; color: #1a0b2e; background: var(--c, var(--accent));
+  text-decoration: none; padding: 9px 14px; border-radius: 12px; white-space: nowrap;
+  transition: transform 0.2s;
+}
+.work a.open:active { transform: scale(0.94); }
+
+.socials { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.soc {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 16px; border-radius: 16px;
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--text); text-decoration: none; font-weight: 900;
+  transition: transform 0.2s, color 0.2s, border-color 0.2s;
+}
+.soc:hover { transform: translateY(-3px); color: var(--accent); border-color: var(--accent); }
+.soc:active { transform: scale(0.97); }
+.soc .si { font-size: 1.35rem; }
+
+/* ---------- 8) মোবাইল ও স্ক্রল ---------- */
+
+/* ছোট স্ক্রিন ও টাচ ডিভাইসে ভারী প্রভাব বন্ধ: স্ক্রল যেন আটকে না যায় */
 @media (max-width: 899px), (hover: none) {
-  .topbar {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-  body {
-    animation: none;
-  }
-  .blob {
-    display: none;
-  }
-  .view.active > * {
-    animation-duration: 0.3s;
-  }
+  .topbar { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  body { animation: none; }
+  .blob { display: none; }
 }
 
 @media (max-width: 560px) {
-  main {
-    padding: 6px 14px 34px;
-  }
-  .brand span {
-    font-size: 1.02rem;
-  }
-  .navlink {
-    padding: 6px 10px;
-    font-size: 0.95rem;
-  }
-  .pill {
-    padding: 7px 11px;
-    font-size: 0.88rem;
-  }
-  .welcome {
-    margin-top: 12px;
-  }
-  .svc-btn {
-    padding: 16px 16px;
-  }
-  .svc-t {
-    font-size: 1.18rem;
-  }
-  .wa-big {
-    font-size: 1.08rem;
-    min-height: 60px;
-  }
+  main { padding: 6px 14px 34px; }
+  .brand span { font-size: 1.02rem; }
+  .navlink { padding: 6px 10px; font-size: 0.95rem; }
+  .pill { padding: 7px 11px; font-size: 0.88rem; }
+  .welcome { margin-top: 12px; }
+  .svc-btn { padding: 16px; }
+  .svc-t { font-size: 1.18rem; }
+  .wa-big { font-size: 1.08rem; min-height: 60px; }
 }
 
-/* কম গতির ডিভাইসে অ্যানিমেশন বন্ধ (ল্যাগ এড়াতে) */
+/* কম গতি বা রিডুসড মোশন: সব অ্যানিমেশন বন্ধ */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
   }
+  .svc-btn { opacity: 1; transform: none; }
 }
