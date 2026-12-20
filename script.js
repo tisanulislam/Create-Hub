@@ -31,7 +31,11 @@ const WORKS = [
     desc: { bn: "একটা পার্সোনাল প্রোফাইল ওয়েবসাইট", en: "A personal profile website" },
     url: "https://tisanulislam.github.io/imran_rafi/"
   },
-
+  {
+    title: "Lamiya · Profile",
+    desc: { bn: "লামিয়ার পার্সোনাল ওয়েবসাইট", en: "Lamiya's personal website" },
+    url: "https://lamiya-8op.pages.dev/"
+  }
   // { title: "নতুন ওয়েবসাইট", desc: { bn: "ছোট বর্ণনা", en: "Short description" }, url: "https://..." },
 ];
 
@@ -78,78 +82,6 @@ const SERVICES = {
     }
   },
 
-  profile: {
-    bn: {
-      title: "🪪 নিজের প্রোফাইল",
-      intro:
-        "এটা তোমার নিজের ব্যক্তিগত ওয়েবসাইট 🪪\n" +
-        "তুমি কে, কী করো, সব এক পাতায় সাজানো যায়।\n" +
-        "নাম, ছবি, সোশ্যাল লিংক, গান আর নিজের রং, সবই তোমার পছন্দে।\n" +
-        "নিচের বাটনে ক্লিক করে দেখো কী কী চেঞ্জ করা যায়।",
-      changes: ["👤 নাম ও ট্যাগলাইন", "📝 নিজের পরিচয় ও বায়ো", "🖼️ প্রোফাইল ছবি ও কভার", "🔗 সব সোশ্যাল এক লিংকে", "🎵 গান ও ভিডিও", "📄 বায়োডাটা ও অর্জন", "🎨 রং ও থিম"],
-      msg: "হ্যালো! 👋 আমি Create Hub থেকে আমার নিজের পার্সোনাল প্রোফাইল ওয়েবসাইট বানাতে চাই। নাম, ছবি, সোশ্যাল লিংক আর পছন্দের থিম দিয়ে সাজাতে চাই।"
-    },
-    en: {
-      title: "🪪 Your profile",
-      intro:
-        "This is your own personal website 🪪\n" +
-        "Show who you are and what you do, all on one page.\n" +
-        "Your name, photo, social links, music and colours, all as you like.\n" +
-        "Tap the button below to see what you can change.",
-      changes: ["👤 Name & tagline", "📝 Intro & bio", "🖼️ Profile photo & cover", "🔗 All socials in one link", "🎵 Music & video", "📄 Biodata & achievements", "🎨 Colours & theme"],
-      msg: "Hello! 👋 I want my own personal profile website from Create Hub. I want to set it up with my name, photo, social links and a theme I like."
-    }
-  },
-
-  birthday: {
-    bn: {
-      title: "🎂 বার্থডে সারপ্রাইজ",
-      intro:
-        "বন্ধুর জন্মদিনের জন্য একটা বিশেষ ওয়েবসাইট 🎂\n" +
-        "পেজ খুললে কাউন্টডাউন চলবে, জন্মদিনের দিন নিজে থেকে সারপ্রাইজ খুলবে।\n" +
-        "ভিতরে থাকবে ছবি, ভিডিও মেসেজ, শুভেচ্ছার লেখা আর একটা গান।\n" +
-        "চাইলে পাসওয়ার্ড দিয়ে লক রাখা যায়, তাই শুধু যাকে দেবে সে-ই দেখবে।\n" +
-        "নিচের বাটনে ক্লিক করে দেখো কী কী চেঞ্জ করা যায়।",
-      changes: ["⏳ কাউন্টডাউনের সময় ও লেখা", "🖼️ ছবি ও গ্যালারি", "🎬 ভিডিও মেসেজ", "✍️ শুভেচ্ছার লেখা", "🎵 গান", "🔒 লক ও পাসওয়ার্ড", "🎈 বেলুন বা কনফেটি অ্যানিমেশন", "🎨 রং ও থিম"],
-      msg: "হ্যালো! 🎂 আমি Create Hub থেকে একটা বার্থডে সারপ্রাইজ ওয়েবসাইট বানাতে চাই। কাউন্টডাউন, ছবি, ভিডিও আর শুভেচ্ছা বার্তা থাকবে।"
-    },
-    en: {
-      title: "🎂 Birthday surprise",
-      intro:
-        "A special website for a friend's birthday 🎂\n" +
-        "When the page opens, a countdown runs, and the surprise opens by itself on the day.\n" +
-        "Inside you can have photos, a video message, a birthday wish and a song.\n" +
-        "You can keep it locked with a password, so only the person you choose can see it.\n" +
-        "Tap the button below to see what you can change.",
-      changes: ["⏳ Countdown time & text", "🖼️ Photos & gallery", "🎬 Video message", "✍️ Birthday wish text", "🎵 Song", "🔒 Lock & password", "🎈 Balloon or confetti animation", "🎨 Colours & theme"],
-      msg: "Hello! 🎂 I want a birthday surprise website from Create Hub, with a countdown, photos, a video and a special message."
-    }
-  },
-
-  letter: {
-    bn: {
-      title: "💌 সরি, লাভ বা অ্যানিভার্সারি",
-      intro:
-        "মুখে বলা কঠিন কথা? এখানে সেগুলো একটা সুন্দর পেজে লিখে দিতে পারবে 💌\n" +
-        "সরি লেটার হলে ভুল মেনে নিয়ে মন থেকে ক্ষমা চাওয়া যায়।\n" +
-        "লাভ লেটার হলে ভালোবাসার কথা লাইনে লাইনে ফুটে উঠবে।\n" +
-        "অ্যানিভার্সারি হলে একসাথে কাটানো দিনগুলোর স্মৃতি সাজানো যাবে।\n" +
-        "নিচের বাটনে ক্লিক করে দেখো কী কী চেঞ্জ করা যায়।",
-      changes: ["✍️ চিঠির লেখা", "📸 ছবি ও স্মৃতির গ্যালারি", "🎵 গান বা ভিডিও", "❤️ হার্ট ও ফুলের অ্যানিমেশন", "📅 অ্যানিভার্সারির কাউন্টডাউন", "🔒 লক ও পাসওয়ার্ড", "🎨 রং ও থিম"],
-      msg: "হ্যালো! 💌 আমি Create Hub থেকে একটা সরি, লাভ বা অ্যানিভার্সারি ওয়েবসাইট বানাতে চাই। মনের কথা সুন্দর একটা পেজে লিখে দিতে চাই।"
-    },
-    en: {
-      title: "💌 Sorry, love or anniversary",
-      intro:
-        "Hard words to say out loud? Write them on a beautiful page 💌\n" +
-        "For a sorry letter, own the mistake and say sorry from the heart.\n" +
-        "For a love letter, your words appear line by line.\n" +
-        "For an anniversary, arrange the memories of the days you spent together.\n" +
-        "Tap the button below to see what you can change.",
-      changes: ["✍️ Letter text", "📸 Photos & memory gallery", "🎵 Song or video", "❤️ Heart & flower animations", "📅 Anniversary countdown", "🔒 Lock & password", "🎨 Colours & theme"],
-      msg: "Hello! 💌 I want a sorry, love or anniversary website from Create Hub to share my heartfelt words."
-    }
-  }
 };
 
 /* ---------- 6) ENGINE ---------- */
@@ -170,7 +102,7 @@ const UI = {
 };
 
 const THEMES = ["mix", "sky"];     // প্রথমটা ডিফল্ট
-const SERVICE_KEYS = ["web", "profile", "birthday", "letter"];
+const SERVICE_KEYS = ["web"];
 const VIEWS = ["home", "works", "contact"];
 
 let LANG = "bn";
